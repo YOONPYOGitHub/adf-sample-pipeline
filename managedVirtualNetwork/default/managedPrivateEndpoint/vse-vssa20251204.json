@@ -1,0 +1,10 @@
+{
+	"name": "vse-vssa20251204",
+	"properties": {
+		"privateLinkResourceId": "/subscriptions/6b185017-d9a5-4eb5-aab9-7e3914c3c8b8/resourceGroups/RG-MGMT/providers/Microsoft.Storage/storageAccounts/vssa20251204",
+		"groupId": "blob",
+		"fqdns": [
+			"vssa20251204.blob.core.windows.net"
+		]
+	}
+}

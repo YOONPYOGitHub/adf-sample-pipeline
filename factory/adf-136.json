@@ -1,0 +1,9 @@
+{
+	"name": "adf-136",
+	"location": "koreacentral",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ff8df5d8-bf6a-4988-b14d-bfe7ce637d28",
+		"tenantId": "4dfc2b10-8eb6-4454-a9ee-9f337141b596"
+	}
+}
