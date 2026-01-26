@@ -1,0 +1,15 @@
+{
+	"name": "my_payment",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "mysql002",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureMySqlTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "payment"
+		}
+	}
+}

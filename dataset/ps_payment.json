@@ -1,0 +1,16 @@
+{
+	"name": "ps_payment",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "postgresql002",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzurePostgreSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "public",
+			"table": "payment"
+		}
+	}
+}
