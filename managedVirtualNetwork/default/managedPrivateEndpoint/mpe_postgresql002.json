@@ -1,0 +1,7 @@
+{
+	"name": "mpe_postgresql002",
+	"properties": {
+		"privateLinkResourceId": "/subscriptions/66679423-9d1a-4f45-8ae3-3078b8b62e99/resourceGroups/RG-DB/providers/Microsoft.DBforPostgreSQL/flexibleServers/postgresql-002",
+		"groupId": "postgresqlServer"
+	}
+}
