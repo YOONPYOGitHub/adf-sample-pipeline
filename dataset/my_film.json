@@ -1,0 +1,88 @@
+{
+	"name": "my_film",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "mysql002",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureMySqlTable",
+		"schema": [
+			{
+				"name": "film_id",
+				"type": "int",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "title",
+				"type": "varchar",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "description",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "release_year",
+				"type": "int",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "language_id",
+				"type": "int",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "rental_duration",
+				"type": "int",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "rental_rate",
+				"type": "decimal",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "length",
+				"type": "int",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "replacement_cost",
+				"type": "decimal",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "rating",
+				"type": "varchar",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "last_update",
+				"type": "timestamp",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "special_features",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"tableName": "film"
+		}
+	}
+}
