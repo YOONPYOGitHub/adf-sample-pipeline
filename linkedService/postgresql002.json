@@ -1,0 +1,23 @@
+{
+	"name": "postgresql002",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "postgresql-002",
+		"annotations": [],
+		"type": "AzurePostgreSql",
+		"version": "2.0",
+		"typeProperties": {
+			"server": "postgresql-002.postgres.database.azure.com",
+			"port": "5432",
+			"database": "dvdrental",
+			"sslMode": 2,
+			"username": "sqladmin",
+			"authenticationType": "Basic",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJlMmIwMjEwNi00ZjNkLTQ1ZWYtOTkzZi0yODlmMTFkY2Y5ZmIiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "SHIR-001",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}
