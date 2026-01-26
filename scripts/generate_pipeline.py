@@ -123,7 +123,7 @@ def create_dataset_json(table_name: str, dataset_name: str, linked_service: str,
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(dataset, f, indent="\t", ensure_ascii=False)
     
-    print(f"✅ 데이터셋 생성됨: {output_path}")
+    print(f"데이터셋 생성됨: {output_path}")
 
 
 def main():
@@ -170,8 +170,8 @@ def main():
         output_path = os.path.join(pipeline_dir, f"{pipeline_name}.json")
         save_pipeline_json(pipeline_dict, output_path)
     
-    print(f"\n🎉 완료! {len(tables)}개 파이프라인 + 데이터셋 생성됨")
-    print("👉 다음 단계: git add → commit → push → ADF에서 Publish")
+    print(f"\n완료 {len(tables)}개 파이프라인 + 데이터셋 생성됨")
+    print("다음 단계: git add → commit → push → ADF에서 Publish")
 
 
 if __name__ == "__main__":
