@@ -13,7 +13,7 @@
 						"value": "@json('[\n  {\"container\":\"customers\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_customers\"},\n  {\"container\":\"orders\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_orders\"},\n  {\"container\":\"orderitems\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_order_items\"},\n  {\"container\":\"products\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_products\"}\n]')\n",
 						"type": "Expression"
 					},
-					"batchCount": 2,
+					"batchCount": 4,
 					"activities": [
 						{
 							"name": "copy_blob_to_pg",
@@ -82,6 +82,138 @@
 							]
 						}
 					]
+				}
+			},
+			{
+				"name": "sql_dim_customers",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "foreach_tables",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "postgresql002",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "-- =====================================================\n-- 1. DW_DIM_CUSTOMERS (고객 차원 테이블)\n-- =====================================================\n\nINSERT INTO dw_dim_customers (\n    customer_id,\n    customer_name,\n    email,\n    phone,\n    country,\n    city,\n    registration_date,\n    customer_segment,\n    customer_lifetime_value,\n    total_orders,\n    is_active,\n    updated_at\n)\nSELECT \n    c.customer_id,\n    c.customer_name,\n    c.email,\n    c.phone,\n    c.country,\n    c.city,\n    c.registration_date,\n    c.customer_segment,\n    COALESCE(SUM(o.total_amount), 0) AS customer_lifetime_value,\n    COUNT(DISTINCT o.order_id) AS total_orders,\n    TRUE AS is_active,\n    CURRENT_TIMESTAMP AS updated_at\nFROM stg_customers c\nLEFT JOIN stg_orders o ON c.customer_id = o.customer_id\n    AND o.order_status != 'Cancelled'\nGROUP BY \n    c.customer_id,\n    c.customer_name,\n    c.email,\n    c.phone,\n    c.country,\n    c.city,\n    c.registration_date,\n    c.customer_segment\nON CONFLICT (customer_id) DO UPDATE SET\n    customer_name = EXCLUDED.customer_name,\n    email = EXCLUDED.email,\n    phone = EXCLUDED.phone,\n    country = EXCLUDED.country,\n    city = EXCLUDED.city,\n    customer_segment = EXCLUDED.customer_segment,\n    customer_lifetime_value = EXCLUDED.customer_lifetime_value,\n    total_orders = EXCLUDED.total_orders,\n    updated_at = CURRENT_TIMESTAMP;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "sql_dim_products",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "sql_dim_customers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "postgresql002",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "-- =====================================================\n-- 2. DW_DIM_PRODUCTS (제품 차원 테이블)\n-- =====================================================\n\nINSERT INTO dw_dim_products (\n    product_id,\n    product_name,\n    category,\n    sub_category,\n    brand,\n    unit_price,\n    cost_price,\n    supplier_country,\n    is_available,\n    updated_at\n)\nSELECT \n    product_id,\n    product_name,\n    category,\n    sub_category,\n    brand,\n    unit_price,\n    ROUND(unit_price * 0.6, 2) AS cost_price,  -- 가정: 원가는 판매가의 60%\n    supplier_country,\n    CASE WHEN stock_quantity > 0 THEN TRUE ELSE FALSE END AS is_available,\n    CURRENT_TIMESTAMP AS updated_at\nFROM stg_products\nON CONFLICT (product_id) DO UPDATE SET\n    product_name = EXCLUDED.product_name,\n    category = EXCLUDED.category,\n    sub_category = EXCLUDED.sub_category,\n    brand = EXCLUDED.brand,\n    unit_price = EXCLUDED.unit_price,\n    cost_price = EXCLUDED.cost_price,\n    supplier_country = EXCLUDED.supplier_country,\n    is_available = EXCLUDED.is_available,\n    updated_at = CURRENT_TIMESTAMP;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "sql_fact_orders",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "sql_dim_products",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "postgresql002",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "-- =====================================================\n-- 3. DW_FACT_ORDERS (주문 팩트 테이블)\n-- =====================================================\n\nINSERT INTO dw_fact_orders (\n    order_id,\n    order_item_id,\n    customer_key,\n    product_key,\n    order_date,\n    order_year,\n    order_quarter,\n    order_month,\n    order_status,\n    payment_method,\n    shipping_country,\n    shipping_city,\n    quantity,\n    unit_price,\n    discount_percent,\n    discount_amount,\n    line_total,\n    revenue,\n    updated_at\n)\nSELECT \n    o.order_id,\n    oi.order_item_id,\n    dc.customer_key,\n    dp.product_key,\n    o.order_date,\n    EXTRACT(YEAR FROM o.order_date) AS order_year,\n    EXTRACT(QUARTER FROM o.order_date) AS order_quarter,\n    EXTRACT(MONTH FROM o.order_date) AS order_month,\n    o.order_status,\n    o.payment_method,\n    o.shipping_country,\n    o.shipping_city,\n    oi.quantity,\n    oi.unit_price,\n    oi.discount_percent,\n    ROUND(oi.unit_price * oi.quantity * oi.discount_percent / 100, 2) AS discount_amount,\n    oi.line_total,\n    ROUND(oi.line_total - (oi.unit_price * oi.quantity * oi.discount_percent / 100), 2) AS revenue,\n    CURRENT_TIMESTAMP AS updated_at\nFROM stg_orders o\nINNER JOIN stg_order_items oi ON o.order_id = oi.order_id\nINNER JOIN dw_dim_customers dc ON o.customer_id = dc.customer_id\nINNER JOIN dw_dim_products dp ON oi.product_id = dp.product_id\nWHERE o.order_status != 'Cancelled'\nON CONFLICT (order_id, order_item_id) DO UPDATE SET\n    order_status = EXCLUDED.order_status,\n    quantity = EXCLUDED.quantity,\n    unit_price = EXCLUDED.unit_price,\n    discount_percent = EXCLUDED.discount_percent,\n    discount_amount = EXCLUDED.discount_amount,\n    line_total = EXCLUDED.line_total,\n    revenue = EXCLUDED.revenue,\n    updated_at = CURRENT_TIMESTAMP;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "sql_daily_sales_summary",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "sql_fact_orders",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "postgresql002",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "-- =====================================================\n-- 4. DW_DAILY_SALES_SUMMARY (일별 매출 집계)\n-- =====================================================\n\nINSERT INTO dw_daily_sales_summary (\n    sales_date,\n    country,\n    category,\n    total_orders,\n    total_quantity,\n    total_revenue,\n    total_discount,\n    net_revenue,\n    avg_order_value,\n    unique_customers,\n    updated_at\n)\nSELECT \n    f.order_date AS sales_date,\n    f.shipping_country AS country,\n    p.category,\n    COUNT(DISTINCT f.order_id) AS total_orders,\n    SUM(f.quantity) AS total_quantity,\n    SUM(f.line_total) AS total_revenue,\n    SUM(f.discount_amount) AS total_discount,\n    SUM(f.revenue) AS net_revenue,\n    ROUND(SUM(f.revenue) / COUNT(DISTINCT f.order_id), 2) AS avg_order_value,\n    COUNT(DISTINCT f.customer_key) AS unique_customers,\n    CURRENT_TIMESTAMP AS updated_at\nFROM dw_fact_orders f\nINNER JOIN dw_dim_products p ON f.product_key = p.product_key\nGROUP BY \n    f.order_date,\n    f.shipping_country,\n    p.category\nON CONFLICT (sales_date, country, category) DO UPDATE SET\n    total_orders = EXCLUDED.total_orders,\n    total_quantity = EXCLUDED.total_quantity,\n    total_revenue = EXCLUDED.total_revenue,\n    total_discount = EXCLUDED.total_discount,\n    net_revenue = EXCLUDED.net_revenue,\n    avg_order_value = EXCLUDED.avg_order_value,\n    unique_customers = EXCLUDED.unique_customers,\n    updated_at = CURRENT_TIMESTAMP;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
 				}
 			}
 		],
