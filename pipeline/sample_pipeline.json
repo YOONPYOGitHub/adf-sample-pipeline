@@ -254,7 +254,10 @@
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
 					},
-					"body": "@concat(\n'{\"text\":\"❌ ADF Pipeline Failed\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'Activity: copy_blob_to_pg\\n',\n'Error: ', activity('copy_blob_to_pg').error.message, '\\n',\n'ErrorCode: ', activity('copy_blob_to_pg').error.code, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n"
+					"body": {
+						"value": "@concat(\n'{\"text\":\"❌ ADF Pipeline Failed\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'Activity: copy_blob_to_pg\\n',\n'Error: ', activity('copy_blob_to_pg').error.message, '\\n',\n'ErrorCode: ', activity('copy_blob_to_pg').error.code, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n",
+						"type": "Expression"
+					}
 				}
 			},
 			{
@@ -286,7 +289,10 @@
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
 					},
-					"body": "@concat(\n'{\"text\":\"✅ ADF Pipeline Completed Successfully\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n"
+					"body": {
+						"value": "@concat(\n'{\"text\":\"✅ ADF Pipeline Success\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n",
+						"type": "Expression"
+					}
 				}
 			}
 		],
