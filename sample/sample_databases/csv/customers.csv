@@ -1,0 +1,21 @@
+customer_id,customer_name,email,phone,country,city,registration_date,customer_segment
+1,김철수,kim.cs@example.com,010-1234-5678,South Korea,Seoul,2023-01-15,VIP
+2,이영희,lee.yh@example.com,010-2345-6789,South Korea,Busan,2023-02-20,Regular
+3,박민수,park.ms@example.com,010-3456-7890,South Korea,Incheon,2023-03-10,Regular
+4,John Smith,john.smith@example.com,+1-555-0101,USA,New York,2023-01-25,VIP
+5,Mary Johnson,mary.j@example.com,+1-555-0102,USA,Los Angeles,2023-04-05,Regular
+6,Robert Brown,robert.b@example.com,+1-555-0103,USA,Chicago,2023-05-12,New
+7,田中太郎,tanaka@example.jp,+81-90-1234-5678,Japan,Tokyo,2023-02-28,VIP
+8,佐藤花子,sato@example.jp,+81-90-2345-6789,Japan,Osaka,2023-06-15,Regular
+9,Emma Wilson,emma.w@example.com,+44-20-7123-4567,UK,London,2023-03-20,Regular
+10,Oliver Taylor,oliver.t@example.com,+44-20-7234-5678,UK,Manchester,2023-07-01,New
+11,Sophie Martin,sophie.m@example.fr,+33-1-4567-8901,France,Paris,2023-04-18,VIP
+12,Lucas Schmidt,lucas.s@example.de,+49-30-1234-5678,Germany,Berlin,2023-05-25,Regular
+13,Maria Garcia,maria.g@example.es,+34-91-123-4567,Spain,Madrid,2023-06-08,Regular
+14,Giovanni Rossi,giovanni.r@example.it,+39-06-1234-5678,Italy,Rome,2023-07-20,New
+15,Chen Wei,chen.wei@example.cn,+86-10-1234-5678,China,Beijing,2023-02-14,VIP
+16,Wang Fang,wang.fang@example.cn,+86-21-2345-6789,China,Shanghai,2023-08-05,Regular
+17,Kumar Raj,kumar.r@example.in,+91-11-2345-6789,India,Delhi,2023-03-30,Regular
+18,Priya Sharma,priya.s@example.in,+91-22-3456-7890,India,Mumbai,2023-09-10,New
+19,João Silva,joao.s@example.br,+55-11-9876-5432,Brazil,São Paulo,2023-04-22,Regular
+20,Ana Santos,ana.santos@example.br,+55-21-8765-4321,Brazil,Rio de Janeiro,2023-10-01,VIP

@@ -249,7 +249,7 @@
 					"headers": {
 						"Content-Type": "application/json"
 					},
-					"url": "https://microsoft.webhook.office.com/webhookb2/deb8705e-469c-475a-93c9-2b544b504533@72f988bf-86f1-41af-91ab-2d7cd011db47/IncomingWebhook/2fa74a1b116d4c3685e3f741da269326/0954e97c-29e5-4073-92b7-835ff620f192/V2TV3mUrNWe7_uGWQFpQkjrpTWerUf7QuYGcqhGAix4nQ1",
+					"url": "https://YOUR_TEAMS_WEBHOOK_URL",
 					"connectVia": {
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
@@ -284,7 +284,7 @@
 					"headers": {
 						"Content-Type": "application/json"
 					},
-					"url": "https://microsoft.webhook.office.com/webhookb2/deb8705e-469c-475a-93c9-2b544b504533@72f988bf-86f1-41af-91ab-2d7cd011db47/IncomingWebhook/2fa74a1b116d4c3685e3f741da269326/0954e97c-29e5-4073-92b7-835ff620f192/V2TV3mUrNWe7_uGWQFpQkjrpTWerUf7QuYGcqhGAix4nQ1",
+					"url": "https://YOUR_TEAMS_WEBHOOK_URL",
 					"connectVia": {
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"

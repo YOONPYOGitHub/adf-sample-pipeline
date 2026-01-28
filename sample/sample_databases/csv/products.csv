@@ -1,0 +1,31 @@
+product_id,product_name,category,sub_category,brand,unit_price,stock_quantity,supplier_country
+101,Samsung Galaxy S24,Electronics,Smartphone,Samsung,1299.99,150,South Korea
+102,iPhone 15 Pro,Electronics,Smartphone,Apple,1399.99,200,USA
+103,Sony WH-1000XM5 헤드폰,Electronics,Audio,Sony,399.99,80,Japan
+104,LG OLED TV 55인치,Electronics,TV,LG,1899.99,45,South Korea
+105,Dell XPS 13 노트북,Electronics,Laptop,Dell,1599.99,60,USA
+106,MacBook Air M3,Electronics,Laptop,Apple,1299.99,90,USA
+107,Canon EOS R6 카메라,Electronics,Camera,Canon,2499.99,25,Japan
+108,Bose SoundLink 스피커,Electronics,Audio,Bose,179.99,120,USA
+109,Nike Air Max 270,Fashion,Shoes,Nike,149.99,300,Vietnam
+110,Adidas Ultraboost 22,Fashion,Shoes,Adidas,189.99,250,China
+111,Levi's 501 청바지,Fashion,Clothing,Levi's,79.99,400,Bangladesh
+112,Zara 캐시미어 스웨터,Fashion,Clothing,Zara,129.99,180,Spain
+113,The North Face 다운재킷,Fashion,Outerwear,The North Face,299.99,150,Vietnam
+114,Ray-Ban Aviator 선글라스,Fashion,Accessories,Ray-Ban,169.99,200,Italy
+115,Dyson V15 무선청소기,Home,Appliances,Dyson,649.99,70,UK
+116,Nespresso 커피머신,Home,Appliances,Nespresso,399.99,85,Switzerland
+117,IKEA MALM 침대프레임,Home,Furniture,IKEA,299.99,40,Sweden
+118,Herman Miller Aeron 의자,Home,Furniture,Herman Miller,1495.00,20,USA
+119,Philips Hue 스마트전구 4팩,Home,Smart Home,Philips,89.99,150,Netherlands
+120,Roomba j7+ 로봇청소기,Home,Appliances,iRobot,799.99,35,USA
+121,Instant Pot 압력밥솥,Kitchen,Cookware,Instant Pot,99.99,200,China
+122,KitchenAid 믹서기,Kitchen,Appliances,KitchenAid,449.99,50,USA
+123,Le Creuset 주물냄비,Kitchen,Cookware,Le Creuset,379.99,60,France
+124,Vitamix 블렌더,Kitchen,Appliances,Vitamix,549.99,45,USA
+125,Fitbit Charge 6,Sports,Wearables,Fitbit,179.99,180,USA
+126,Garmin Forerunner 265,Sports,Wearables,Garmin,449.99,90,Taiwan
+127,Wilson 테니스 라켓,Sports,Equipment,Wilson,199.99,75,China
+128,Spalding NBA 농구공,Sports,Equipment,Spalding,29.99,300,China
+129,Kindle Paperwhite,Books,E-Reader,Amazon,139.99,250,China
+130,Moleskine 클래식 노트,Books,Stationery,Moleskine,24.99,500,Italy

@@ -7,13 +7,13 @@
 		"type": "AzurePostgreSql",
 		"version": "2.0",
 		"typeProperties": {
-			"server": "postgresql-002.postgres.database.azure.com",
+			"server": "YOUR_SERVER.postgres.database.azure.com",
 			"port": "5432",
-			"database": "sampledb",
+			"database": "YOUR_DATABASE",
 			"sslMode": 2,
-			"username": "sqladmin",
+			"username": "YOUR_USERNAME",
 			"authenticationType": "Basic",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJiNDg4NTM4ZC02YzUzLTQ0M2QtYTUxNS0wOWJlNTZhMjQ3OTkiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"encryptedCredential": "YOUR_ENCRYPTED_CREDENTIAL"
 		},
 		"connectVia": {
 			"referenceName": "SHIR-001",

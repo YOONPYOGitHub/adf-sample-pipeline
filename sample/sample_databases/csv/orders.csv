@@ -1,0 +1,31 @@
+order_id,customer_id,order_date,order_status,payment_method,shipping_country,shipping_city,total_amount
+1001,1,2025-01-05,Delivered,Credit Card,South Korea,Seoul,1679.98
+1002,2,2025-01-06,Delivered,PayPal,South Korea,Busan,579.98
+1003,4,2025-01-07,Shipped,Credit Card,USA,New York,2899.98
+1004,7,2025-01-08,Delivered,Credit Card,Japan,Tokyo,2699.98
+1005,3,2025-01-09,Delivered,Bank Transfer,South Korea,Incheon,229.98
+1006,11,2025-01-10,Delivered,Credit Card,France,Paris,1279.99
+1007,15,2025-01-11,Shipped,WeChat Pay,China,Beijing,1599.99
+1008,5,2025-01-12,Delivered,Credit Card,USA,Los Angeles,449.99
+1009,9,2025-01-13,Delivered,PayPal,UK,London,749.98
+1010,1,2025-01-14,Delivered,Credit Card,South Korea,Seoul,1899.99
+1011,20,2025-01-15,Cancelled,Credit Card,Brazil,São Paulo,0.00
+1012,8,2025-01-16,Delivered,Credit Card,Japan,Osaka,579.97
+1013,4,2025-01-17,Shipped,PayPal,USA,New York,1949.97
+1014,12,2025-01-18,Delivered,Bank Transfer,Germany,Berlin,649.99
+1015,2,2025-01-19,Delivered,Credit Card,South Korea,Busan,379.99
+1016,17,2025-01-20,Pending,UPI,India,Delhi,199.99
+1017,7,2025-01-21,Delivered,Credit Card,Japan,Tokyo,799.99
+1018,11,2025-01-22,Shipped,PayPal,France,Paris,2944.98
+1019,1,2025-01-23,Delivered,Credit Card,South Korea,Seoul,269.97
+1020,19,2025-01-24,Delivered,Credit Card,Brazil,São Paulo,399.99
+1021,3,2025-01-25,Delivered,Bank Transfer,South Korea,Incheon,299.99
+1022,15,2025-01-26,Shipped,Alipay,China,Shanghai,1299.99
+1023,5,2025-01-27,Pending,Credit Card,USA,Los Angeles,549.99
+1024,6,2025-01-28,Pending,Credit Card,USA,Chicago,149.99
+1025,10,2025-01-15,Delivered,PayPal,UK,Manchester,579.98
+1026,13,2025-01-16,Delivered,Credit Card,Spain,Madrid,509.98
+1027,14,2025-01-17,Cancelled,PayPal,Italy,Rome,0.00
+1028,16,2025-01-18,Delivered,Alipay,China,Shanghai,929.98
+1029,18,2025-01-19,Shipped,UPI,India,Mumbai,229.98
+1030,20,2025-01-20,Delivered,Credit Card,Brazil,Rio de Janeiro,1795.00
