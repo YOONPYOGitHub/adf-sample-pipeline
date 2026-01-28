@@ -2,6 +2,129 @@
 	"name": "sample_pipeline",
 	"properties": {
 		"description": "csv to stg_tb,\nstg_db to dw_tb",
+		"activities": [
+			{
+				"name": "set_mappings",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "v_mappings",
+					"value": [
+						{
+							"container": "customers",
+							"filename": "*.csv",
+							"schema": "public",
+							"table": "stg_customers"
+						},
+						{
+							"container": "orders",
+							"filename": "*.csv",
+							"schema": "public",
+							"table": "stg_orders"
+						},
+						{
+							"container": "orderitems",
+							"filename": "*.csv",
+							"schema": "public",
+							"table": "stg_order_items"
+						},
+						{
+							"container": "products",
+							"filename": "*.csv",
+							"schema": "public",
+							"table": "stg_products"
+						}
+					]
+				}
+			},
+			{
+				"name": "foreach_tables",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "Items = @variables('v_mappings')",
+						"type": "Expression"
+					},
+					"batchCount": 2,
+					"activities": [
+						{
+							"name": "copy_blob_to_pg",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true,
+										"wildcardFileName": "@item().filename",
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "AzurePostgreSqlSink",
+									"writeBatchSize": 1000000,
+									"writeBatchTimeout": "00:30:00",
+									"writeMethod": "CopyCommand"
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "blob_csv",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_container": "@item().container",
+										"p_filename": "@item().filename"
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "pg_table_generic",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_schema": "@item().schema",
+										"p_table": "@item().table"
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"variables": {
+			"v_mappings": {
+				"type": "Array"
+			}
+		},
 		"annotations": []
 	}
 }
