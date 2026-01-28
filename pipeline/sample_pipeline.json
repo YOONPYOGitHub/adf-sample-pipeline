@@ -33,7 +33,10 @@
 									"storeSettings": {
 										"type": "AzureBlobStorageReadSettings",
 										"recursive": true,
-										"wildcardFileName": "@item().filename",
+										"wildcardFileName": {
+											"value": "@item().filename",
+											"type": "Expression"
+										},
 										"enablePartitionDiscovery": false
 									},
 									"formatSettings": {
@@ -220,6 +223,70 @@
 						}
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "notify_teams_failure",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "sql_daily_sales_summary",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://microsoft.webhook.office.com/webhookb2/deb8705e-469c-475a-93c9-2b544b504533@72f988bf-86f1-41af-91ab-2d7cd011db47/IncomingWebhook/2fa74a1b116d4c3685e3f741da269326/0954e97c-29e5-4073-92b7-835ff620f192/V2TV3mUrNWe7_uGWQFpQkjrpTWerUf7QuYGcqhGAix4nQ1",
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": "@concat(\n'{\"text\":\"❌ ADF Pipeline Failed\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'Activity: copy_blob_to_pg\\n',\n'Error: ', activity('copy_blob_to_pg').error.message, '\\n',\n'ErrorCode: ', activity('copy_blob_to_pg').error.code, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n"
+				}
+			},
+			{
+				"name": "notify_teams_success",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "sql_daily_sales_summary",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://microsoft.webhook.office.com/webhookb2/deb8705e-469c-475a-93c9-2b544b504533@72f988bf-86f1-41af-91ab-2d7cd011db47/IncomingWebhook/2fa74a1b116d4c3685e3f741da269326/0954e97c-29e5-4073-92b7-835ff620f192/V2TV3mUrNWe7_uGWQFpQkjrpTWerUf7QuYGcqhGAix4nQ1",
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": "@concat(\n'{\"text\":\"✅ ADF Pipeline Completed Successfully\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n"
 				}
 			}
 		],
