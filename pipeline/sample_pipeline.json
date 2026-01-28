@@ -44,6 +44,10 @@
 									"type": "AzurePostgreSqlSink",
 									"writeBatchSize": 1000000,
 									"writeBatchTimeout": "00:30:00",
+									"preCopyScript": {
+										"value": "@concat('TRUNCATE TABLE ', item().schema, '.', item().table, ';')\n",
+										"type": "Expression"
+									},
 									"writeMethod": "CopyCommand"
 								},
 								"enableStaging": false,
