@@ -255,7 +255,7 @@
 						"type": "IntegrationRuntimeReference"
 					},
 					"body": {
-						"value": "@concat(\n'{\"text\":\"❌ ADF Pipeline Failed\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'Activity: copy_blob_to_pg\\n',\n'Error: ', activity('copy_blob_to_pg').error.message, '\\n',\n'ErrorCode: ', activity('copy_blob_to_pg').error.code, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n",
+						"value": "@concat('{\"text\":\"ADF Failed | Pipeline=', pipeline().Pipeline, ' | RunId=', pipeline().RunId, ' | Time=', utcNow(), '\"}')\n",
 						"type": "Expression"
 					}
 				}
@@ -290,7 +290,7 @@
 						"type": "IntegrationRuntimeReference"
 					},
 					"body": {
-						"value": "@concat(\n'{\"text\":\"✅ ADF Pipeline Success\\n\\n',\n'Pipeline: ', pipeline().Pipeline, '\\n',\n'RunId: ', pipeline().RunId, '\\n',\n'Time: ', utcNow(),\n'\"}'\n)\n",
+						"value": "@concat('{\"text\":\"ADF Success | Pipeline=', pipeline().Pipeline, ' | RunId=', pipeline().RunId, ' | Time=', utcNow(), '\"}')\n",
 						"type": "Expression"
 					}
 				}
