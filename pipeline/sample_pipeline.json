@@ -15,41 +15,25 @@
 				"typeProperties": {
 					"variableName": "v_mappings",
 					"value": [
-						{
-							"container": "customers",
-							"filename": "*.csv",
-							"schema": "public",
-							"table": "stg_customers"
-						},
-						{
-							"container": "orders",
-							"filename": "*.csv",
-							"schema": "public",
-							"table": "stg_orders"
-						},
-						{
-							"container": "orderitems",
-							"filename": "*.csv",
-							"schema": "public",
-							"table": "stg_order_items"
-						},
-						{
-							"container": "products",
-							"filename": "*.csv",
-							"schema": "public",
-							"table": "stg_products"
-						}
+						"@json('[\n  {\"container\":\"customers\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_customers\"},\n  {\"container\":\"orders\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_orders\"},\n  {\"container\":\"orderitems\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_order_items\"},\n  {\"container\":\"products\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_products\"}\n]')\n"
 					]
 				}
 			},
 			{
 				"name": "foreach_tables",
 				"type": "ForEach",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "set_mappings",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "Items = @variables('v_mappings')",
+						"value": "@variables('v_mappings')",
 						"type": "Expression"
 					},
 					"batchCount": 2,
