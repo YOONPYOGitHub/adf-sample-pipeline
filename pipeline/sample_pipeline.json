@@ -122,7 +122,7 @@
 				"type": "Script",
 				"dependsOn": [
 					{
-						"activity": "sql_dim_customers",
+						"activity": "foreach_tables",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -156,6 +156,12 @@
 				"dependsOn": [
 					{
 						"activity": "sql_dim_products",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "sql_dim_customers",
 						"dependencyConditions": [
 							"Succeeded"
 						]
