@@ -4,36 +4,13 @@
 		"description": "csv to stg_tb,\nstg_db to dw_tb",
 		"activities": [
 			{
-				"name": "set_mappings",
-				"type": "SetVariable",
-				"dependsOn": [],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "v_mappings",
-					"value": [
-						"@json('[\n  {\"container\":\"customers\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_customers\"},\n  {\"container\":\"orders\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_orders\"},\n  {\"container\":\"orderitems\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_order_items\"},\n  {\"container\":\"products\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_products\"}\n]')\n"
-					]
-				}
-			},
-			{
 				"name": "foreach_tables",
 				"type": "ForEach",
-				"dependsOn": [
-					{
-						"activity": "set_mappings",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
+				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@variables('v_mappings')",
+						"value": "@json('[\n  {\"container\":\"customers\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_customers\"},\n  {\"container\":\"orders\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_orders\"},\n  {\"container\":\"orderitems\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_order_items\"},\n  {\"container\":\"products\",\"filename\":\"*.csv\",\"schema\":\"public\",\"table\":\"stg_products\"}\n]')\n",
 						"type": "Expression"
 					},
 					"batchCount": 2,
@@ -104,11 +81,6 @@
 				}
 			}
 		],
-		"variables": {
-			"v_mappings": {
-				"type": "Array"
-			}
-		},
 		"annotations": []
 	}
 }
