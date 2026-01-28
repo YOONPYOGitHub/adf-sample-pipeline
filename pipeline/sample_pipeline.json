@@ -1,0 +1,7 @@
+{
+	"name": "sample_pipeline",
+	"properties": {
+		"description": "csv to stg_tb,\nstg_db to dw_tb",
+		"annotations": []
+	}
+}
